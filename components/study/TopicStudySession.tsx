@@ -66,11 +66,33 @@ export function TopicStudySession({
 
   useEffect(() => {
     // LocalStorage is client-only, so the session queue is initialized after hydration.
-    const progress = readQuestionProgress();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSessionQuestions(
-      createStudyQueue(questions, progress, sessionMode, now()),
+    console.info(
+      JSON.stringify({
+        event: "study_session_initializing",
+        questionCount: questions.length,
+        sessionMode,
+      }),
     );
+    try {
+      const progress = readQuestionProgress();
+      const queue = createStudyQueue(questions, progress, sessionMode, now());
+      console.info(
+        JSON.stringify({
+          event: "study_session_ready",
+          questionCount: queue.length,
+        }),
+      );
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSessionQuestions(queue);
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          event: "study_session_initialization_failed",
+          error: error instanceof Error ? error.name : "UnknownError",
+        }),
+      );
+      throw error;
+    }
   }, [now, questions, sessionMode]);
 
   const topicName = localize(topicDisplayName);
