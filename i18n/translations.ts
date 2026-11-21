@@ -8,6 +8,16 @@ const englishMessages = {
   homeTagline: "Practice technical interview questions one topic at a time.",
   technicalInterviewPreparation: "Technical Interview Preparation",
   studyDueQuestions: "Study due questions",
+  learnTopicWithChatGPT: "Learn {topic} with ChatGPT",
+  chatIntroduction:
+    "Copy the starter prompt into ChatGPT, then ask questions in your own words. ChatGPT will explain each concept and respond to your follow-ups.",
+  starterPrompt: "Starter prompt",
+  copyStarterPrompt: "Copy starter prompt",
+  promptCopied: "Prompt copied",
+  promptCopyFailed: "Copy it manually from the prompt below",
+  openChatGPT: "Open ChatGPT",
+  chatLocationNote:
+    "The conversation and its history will be in ChatGPT. This page only gives you a starting point.",
   takeProficiencyQuiz: "Take proficiency quiz",
   practiceCodingChallenges: "Practice coding challenges",
   categories: "Categories",
@@ -57,6 +67,16 @@ const portugueseMessages: Messages = {
     "Pratique perguntas de entrevista técnica um tópico de cada vez.",
   technicalInterviewPreparation: "Preparação para Entrevistas Técnicas",
   studyDueQuestions: "Estudar perguntas pendentes",
+  learnTopicWithChatGPT: "Aprenda {topic} com o ChatGPT",
+  chatIntroduction:
+    "Copie o prompt inicial para o ChatGPT e faça perguntas com suas próprias palavras. O ChatGPT vai explicar cada conceito e responder às suas dúvidas.",
+  starterPrompt: "Prompt inicial",
+  copyStarterPrompt: "Copiar prompt inicial",
+  promptCopied: "Prompt copiado",
+  promptCopyFailed: "Copie manualmente o prompt abaixo",
+  openChatGPT: "Abrir ChatGPT",
+  chatLocationNote:
+    "A conversa e o histórico ficam no ChatGPT. Esta página fornece apenas o ponto de partida.",
   takeProficiencyQuiz: "Fazer quiz de proficiência",
   practiceCodingChallenges: "Praticar desafios de código",
   categories: "Categorias",

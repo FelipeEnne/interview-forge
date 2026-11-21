@@ -6,6 +6,7 @@ import { parseJsonObject } from "@/browser/parse-json-object";
 export const QUIZ_PERFORMANCE_STORAGE_KEY = "interview-forge:quiz-attempts";
 
 const LEGACY_QUIZ_PERFORMANCE_TOPIC_ID = "nodejs";
+const MIN_RECORDED_QUIZ_QUESTION_COUNT = 1;
 
 export function getQuizPerformanceStorageKey(topicId: string): string {
   return topicId === LEGACY_QUIZ_PERFORMANCE_TOPIC_ID
@@ -26,7 +27,7 @@ function isValidCategoryScore(value: unknown): value is CategoryScore {
     correct >= 0 &&
     typeof total === "number" &&
     Number.isInteger(total) &&
-    total >= 1 &&
+    total >= MIN_RECORDED_QUIZ_QUESTION_COUNT &&
     correct <= total
   );
 }

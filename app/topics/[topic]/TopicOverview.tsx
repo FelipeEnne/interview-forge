@@ -29,6 +29,12 @@ export function TopicOverview({
   return (
     <main className={styles.main}>
       <h1 className={styles.title}>{localize(topic.displayName)}</h1>
+      <Link
+        className={`${styles.link} ${styles.primaryLink}`}
+        href={`/topics/${topic.id}/conversation`}
+      >
+        {t("learnTopicWithChatGPT", { topic: localize(topic.displayName) })}
+      </Link>
       {studyTopic ? <StudyProgress questions={studyTopic.questions} /> : null}
       {studyTopic ? (
         <>

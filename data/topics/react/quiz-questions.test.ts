@@ -12,7 +12,36 @@ import {
 import { REACT_CATEGORIES, REACT_QUESTION_CATEGORIES } from "./categories";
 import { REACT_QUIZ_QUESTIONS } from "./quiz-questions";
 
+const ORIGINAL_REACT_QUIZ_IDS = [
+  "react-quiz-declarative-jsx",
+  "react-quiz-props-composition",
+  "react-quiz-functional-state-update",
+  "react-quiz-immutable-state-update",
+  "react-quiz-batched-updates",
+  "react-quiz-effect-dependencies",
+  "react-quiz-effect-cleanup",
+  "react-quiz-ref-vs-state",
+  "react-quiz-custom-hook-rules",
+  "react-quiz-list-keys",
+  "react-quiz-reset-state-with-key",
+  "react-quiz-derived-rendering",
+  "react-quiz-controlled-input",
+  "react-quiz-uncontrolled-input",
+  "react-quiz-context-rerenders",
+  "react-quiz-reducer-transitions",
+  "react-quiz-memoization-boundaries",
+  "react-quiz-transition-priority",
+  "react-quiz-test-visible-behavior",
+  "react-quiz-test-async-feedback",
+] as const;
+
 describe("REACT_QUIZ_QUESTIONS", () => {
+  it("preserves the approved quiz question order", () => {
+    expect(REACT_QUIZ_QUESTIONS.map((question) => question.id)).toEqual([
+      ...ORIGINAL_REACT_QUIZ_IDS,
+    ]);
+  });
+
   it("has the approved eight categories and 20 questions", () => {
     expect(REACT_QUESTION_CATEGORIES).toEqual([
       "fundamentals",

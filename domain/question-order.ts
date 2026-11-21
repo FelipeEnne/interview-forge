@@ -1,14 +1,12 @@
 import type { QuestionProgressState } from "./question-progress";
-import type { RecallRating } from "./recall-rating";
 
-const RATING_PRIORITY: Record<RecallRating, number> = {
+const QUESTION_REVIEW_PRIORITY = {
   again: 0,
   hard: 1,
+  unreviewed: 2,
   good: 3,
   easy: 4,
-};
-
-const UNREVIEWED_PRIORITY = 2;
+} as const;
 
 export function orderQuestionsForStudy<Question extends { id: string }>(
   questions: readonly Question[],
@@ -20,8 +18,8 @@ export function orderQuestionsForStudy<Question extends { id: string }>(
       originalIndex,
       priority:
         progress[question.id] === undefined
-          ? UNREVIEWED_PRIORITY
-          : RATING_PRIORITY[progress[question.id].lastRating],
+          ? QUESTION_REVIEW_PRIORITY.unreviewed
+          : QUESTION_REVIEW_PRIORITY[progress[question.id].lastRating],
     }))
     .sort(
       (left, right) =>

@@ -1,0 +1,112 @@
+.main {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.header {
+  margin-bottom: 1.75rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+.intro,
+.note {
+  color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.intro {
+  margin: 0.75rem 0 0;
+}
+
+.promptCard {
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--foreground) 5%, var(--background));
+}
+
+.promptHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.copyButton,
+.chatLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  border-radius: 0.6rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.copyButton:hover,
+.chatLink:hover {
+  background: color-mix(in srgb, var(--foreground) 10%, var(--background));
+}
+
+.prompt {
+  max-height: 28rem;
+  overflow: auto;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--background) 88%, #000);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.chatLink {
+  border-color: #16a34a;
+  background: #16a34a;
+  color: #fff;
+}
+
+.chatLink:hover {
+  background: #15803d;
+}
+
+.note {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 36rem) {
+  .promptHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
