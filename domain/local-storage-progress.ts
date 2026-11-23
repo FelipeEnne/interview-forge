@@ -9,6 +9,7 @@ import { parseJsonObject } from "@/browser/parse-json-object";
 export const QUESTION_PROGRESS_STORAGE_KEY =
   "interview-forge:question-progress";
 
+const MIN_RECORDED_QUESTION_REVIEW_COUNT = 1;
 const VALID_RATINGS = new Set<string>(RECALL_RATING_OPTIONS);
 
 function isRecallRating(value: unknown): value is RecallRating {
@@ -44,7 +45,7 @@ function isValidQuestionProgress(value: unknown): value is QuestionProgress {
   return (
     typeof reviewCount === "number" &&
     Number.isInteger(reviewCount) &&
-    reviewCount >= 1 &&
+    reviewCount >= MIN_RECORDED_QUESTION_REVIEW_COUNT &&
     isRecallRating(lastRating) &&
     (hasLegacyTimestamps || hasValidTimestamps)
   );
